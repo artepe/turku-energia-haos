@@ -38,6 +38,8 @@ Kylmäainepiirin työt ja sähkötyöt kuuluvat vain päteville asentajille.
 
 ## Käyttö
 
+Lataus, asennus ja pumpun kytkentä: **[asennusohje](ASENNUS.md)**.
+
 Käynnistä `OpenHVACService.exe`. Ohjelma avautuu omaan ikkunaansa ja sulkeutuu, kun ikkuna suljetaan.
 Tiedostoa ei ole allekirjoitettu, joten Windows SmartScreen voi varoittaa siitä.
 

@@ -1,0 +1,42 @@
+name: Open HVAC Service
+on:
+  push:
+    paths: ['tools/open-hvac-service/**', '.github/workflows/open-hvac-service.yml']
+  pull_request:
+    paths: ['tools/open-hvac-service/**', '.github/workflows/open-hvac-service.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: tools/open-hvac-service
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: tools/open-hvac-service/go.mod
+          cache-dependency-path: tools/open-hvac-service/go.sum
+      - run: go vet ./...
+      - run: go test ./...
+      - run: sh build.sh
+      - name: Start the program
+        run: |
+          ./dist/OpenHVACService.exe -no-browser &
+          curl -sS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:48502/ | grep -q '<title>Open HVAC Service'
+          kill $!
+      - name: Collect licence files
+        run: |
+          cp README.md ASENNUS.md THIRD_PARTY.md dist/
+          cp data/nibe/LICENSE dist/LICENSE-nibe.txt
+          cp data/thermia-LICENSE dist/LICENSE-pythermiagenesis.txt
+          cp ../../LICENSE dist/LICENSE.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenHVACService-win-x64
+          path: tools/open-hvac-service/dist/
+          if-no-files-found: error
+          retention-days: 90

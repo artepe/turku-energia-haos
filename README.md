@@ -23,4 +23,4 @@ This is a proof-of-concept beta intended for testing only. See source files and 
 
 MIT License.
 
-The repository also contains [Open HVAC Service](tools/open-hvac-service/README.md), a separate Windows service tool for NIBE and Thermia heat pumps.
+The repository also contains [Open HVAC Service](tools/open-hvac-service/README.md), a separate Windows service tool for NIBE and Thermia heat pumps ([asennusohje suomeksi](tools/open-hvac-service/ASENNUS.md)).
