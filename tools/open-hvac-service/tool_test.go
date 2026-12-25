@@ -147,14 +147,15 @@ func TestWriteGuards(t *testing.T) {
 		"40031": 11,    // above the limit
 		"40057": 3,     // not among the options
 		"30002": 5,     // input register
-		"40012": 0,     // 32-bit
-		"40019": 10.05, // finer than the register
+		"40019": 0,     // degree minutes: shown, but not on the list
+		"40182": 1,     // installer setting
+		"40207": 21.55, // finer than the register
 	} {
 		if _, err := s.Write(id, v); err == nil {
 			t.Errorf("%s=%v hyväksyttiin", id, v)
 		}
 	}
-	for id, v := range map[string]float64{"40031": -3, "40019": -120.5} {
+	for id, v := range map[string]float64{"40031": -3, "40207": 21.5, "40057": 4} {
 		if got, err := s.Write(id, v); err != nil || *got.Value != v {
 			t.Errorf("%s: %v %v", id, got, err)
 		}
@@ -168,6 +169,110 @@ func TestWriteGuards(t *testing.T) {
 	}
 	if _, err := th.Write("H22", 70); err == nil {
 		t.Error("H22=70 hyväksyttiin")
+	}
+}
+
+// Only the listed NIBE settings can be changed, and each number must mean the
+// same in every model. Every other setting is hidden and refuses all values.
+func TestSettings(t *testing.T) {
+	want := map[string]map[string]string{
+		"S": {"40023": "Reset alarm", "40027": "Heating curve climate system 1", "40026": "Heating curve climate system 2",
+			"40031": "Heating offset climate system 1", "40030": "Heating offset climate system 2",
+			"40207": "Room sensor set point value climate system 1", "40206": "Room sensor set point value climate system 2",
+			"40057": "Hot water"},
+		"F": {"45171": "Alarm Reset", "47007": "Heat Curve S1", "47006": "Heat Curve S2", "47011": "Heat Offset S1",
+			"47010": "Heat Offset S2", "47398": "Room sensor setpoint S1", "47397": "Room sensor setpoint S2",
+			"47041": "Hot water comfort mode"},
+		"Genesis": {"C3": "Reset all alarms", "C8": "Enable tap water", "C9": "Enable heat", "H5": "Comfort wheel setting",
+			"H16": "Heating season stop temperature", "H22": "Start temperature tap water", "H23": "Stop temperature tap water"},
+	}
+	degreeMinutes := map[string]bool{"40012": true, "40019": true, "43005": true}
+	for _, m := range models {
+		regs, err := loadRegisters(m)
+		if err != nil {
+			t.Fatal(err)
+		}
+		writable, hidden := 0, 0
+		for _, r := range regs {
+			title, ok := want[m.Series][r.ID]
+			if r.Writable != ok || ok && (!strings.HasPrefix(r.Title, title) || r.Info == "" || r.Hidden) {
+				t.Errorf("%s: %+v", m.ID, r)
+			}
+			if ok {
+				writable++
+				continue
+			}
+			if r.Hidden != (r.setting && !(m.Brand == "NIBE" && degreeMinutes[r.ID])) {
+				t.Errorf("%s: %s piilossa=%v", m.ID, r.ID, r.Hidden)
+			}
+			if r.Hidden {
+				hidden++
+			}
+			for _, v := range []float64{0, 1, 20} {
+				if _, err := r.encode(v); err == nil {
+					t.Errorf("%s: %s hyväksyi arvon %v", m.ID, r.ID, v)
+				}
+			}
+		}
+		if writable < 5 || hidden < 100 {
+			t.Errorf("%s: muutettavia %d, piilotettuja %d", m.ID, writable, hidden)
+		}
+	}
+}
+
+// The Thermia hot water start temperature must stay below the stop temperature.
+func TestHotWaterGap(t *testing.T) {
+	s := demo(t, "thermia-inverter") // starts at 44, stops at 52
+	s.Unlock(true)
+	for _, c := range []struct {
+		id    string
+		value float64
+		ok    bool
+	}{
+		{"H22", 50, false},
+		{"H22", 49.01, false},
+		{"H22", 49, true},
+		{"H23", 45, false},
+		{"H23", 51.99, false},
+		{"H22", 47.1, true},
+		{"H23", 50.1, true}, // 50.1 - 47.1 is not exactly 3 in binary
+	} {
+		before := *s.mustRead(t, c.id).Value
+		_, err := s.Write(c.id, c.value)
+		want := before
+		if c.ok {
+			want = c.value
+		}
+		if after := *s.mustRead(t, c.id).Value; (err == nil) != c.ok || after != want {
+			t.Errorf("%s=%v: %v, arvo nyt %v", c.id, c.value, err, after)
+		}
+	}
+	// If the other limit cannot be read, nothing is written.
+	s.byID["H23"].addr = 9999
+	if _, err := s.Write("H22", 40); err == nil || !strings.Contains(err.Error(), "mitään ei kirjoitettu") {
+		t.Error(err)
+	}
+	if v := *s.mustRead(t, "H22").Value; v != 47.1 {
+		t.Errorf("H22 on nyt %v", v)
+	}
+}
+
+func (s *Session) mustRead(t *testing.T, id string) Value {
+	t.Helper()
+	v, err := s.readNow(id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return v
+}
+
+// A setting that the pump does not have is not written either.
+func TestWriteMissingSetting(t *testing.T) {
+	s := demo(t, "nibe-s1255")
+	s.Unlock(true)
+	s.byID["40026"].addr = 9999
+	if _, err := s.Write("40026", 5); err == nil || !strings.Contains(err.Error(), "mitään ei kirjoitettu") {
+		t.Error(err)
 	}
 }
 

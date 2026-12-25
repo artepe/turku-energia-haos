@@ -23,16 +23,24 @@ Vanhemmat Thermiat ilman Genesis-ohjausta eivät ole tuettuja, koska niissä ei 
 - Yleiskuva: lämmitys, käyttövesi, lämmönkeruu, kylmäpiiri ja kompressori sekä lämpötilojen kuvaaja
 - Aktiiviset hälytykset ja niiden kuittaus. NIBEltä näkyy hälytysnumero, Thermialta hälytyksen nimi.
 - Kaikki mallin tunnetut rekisterit: haku, luku ja vienti Exceliin (CSV)
-- Asetusten muuttaminen
+- Perusasetusten muuttaminen
 - Tapahtumaloki ja tulostettava huoltoraportti
 - Simulaattori, jolla ohjelmaa voi kokeilla ilman pumppua
 
 ## Kirjoittamisen rajat
 
 - Kirjoitus on lukittu jokaisen yhdistämisen jälkeen, ja jokainen muutos vahvistetaan erikseen.
-- NIBEllä voi muuttaa vain rekistereitä, joille on julkaistu ala- ja yläraja. 32-bittiset ovat vain luettavia.
-- Thermialla voi muuttaa vain lämmityksen ja käyttöveden sallintaa, huonelämpötilan asetusta, lämmityskauden
-  rajaa ja käyttöveden käynnistys- ja pysäytyslämpötilaa. Niiden rajat ovat työkalun omia, eivät valmistajan.
+- Muuttaa voi vain näitä perusasetuksia:
+  - **NIBE:** lämpökäyrä, käyrän siirto ja huonelämpötilan asetusarvo (lämmitysjärjestelmät 1 ja 2), käyttöveden
+    lämpötilataso ja hälytysten kuittaus.
+  - **Thermia:** lämmityksen ja käyttöveden sallinta, haluttu sisälämpötila, lämmityskauden raja, käyttöveden
+    käynnistys- ja pysäytyslämpötila ja hälytysten kuittaus.
+- Kaikki muut asetukset ovat piilossa rekisterilistasta. Ne saa näkyviin valinnalla **Piilotetut asetukset (vain luku)**,
+  mutta niitä ei voi muuttaa. **Lue kaikki** ja CSV-vienti sisältävät myös ne. Asteminuutit näkyvät mittauksena,
+  eikä niitäkään voi muuttaa.
+- Thermian rajat ovat työkalun omia, eivät valmistajan. Käyttöveden käynnistyslämpötilan pitää olla vähintään 3 °C
+  pysäytyslämpötilaa alempi.
+- Jos asetuksen nykyistä arvoa ei saada luettua, sitä ei kirjoiteta.
 - Arvo luetaan takaisin kirjoituksen jälkeen. Kuittaamatonta kirjoitusta ei toisteta automaattisesti.
 
 Kylmäainepiirin työt ja sähkötyöt kuuluvat vain päteville asentajille.

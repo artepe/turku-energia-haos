@@ -96,7 +96,7 @@ dialog::backdrop{background:#0008}dialog input,dialog select{width:100%;margin:6
 </section>
 <section data-page="regs" hidden><div class="panel">
  <div class="tools"><input type="search" id="q" placeholder="Hae nimellä tai rekisterinumerolla" aria-label="Hae rekisteriä">
- <select id="filter" aria-label="Rajaus"><option value="all">Kaikki</option><option value="read">Luetut</option><option value="write">Muutettavat</option></select>
+ <select id="filter" aria-label="Rajaus"><option value="base">Perusnäkymä</option><option value="read">Luetut</option><option value="write">Muutettavat</option><option value="hidden">Piilotetut asetukset (vain luku)</option></select>
  <button id="readpage">Lue näkyvät</button><button id="readall">Lue kaikki</button><button id="csvr">Vie CSV</button></div>
  <div class="hint" id="count"></div>
  <div class="scroll"><table><thead><tr><th>Rekisteri</th><th>Nimi</th><th>Arvo</th><th>Sallittu</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -187,8 +187,10 @@ function draw(){
   const x=t=>L+(t-t0)/span*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
   for(let v=lo;v<=hi+1e-9;v+=st_){out.push(svgEl('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--line)'}),svgEl('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},num(v)))}
   for(let i=0;i<=4;i++){const t=t0+span*i/4;out.push(svgEl('text',{x:x(t),y:H-6,'text-anchor':i===0?'start':i===4?'end':'middle'},new Date(t).toLocaleTimeString('fi-FI',{hour:'2-digit',minute:'2-digit'})))}
-  const gap=Math.max(3e4,step*15e3);
-  for(const s of ser){let d='',prev=null;for(const p of data){const v=p.v[s.k];if(v==null){prev=null;continue}d+=(prev!=null&&p.t-prev<gap?'L':'M')+x(p.t).toFixed(1)+' '+y(v).toFixed(1);prev=p.t}
+  // A round takes 5 s on most pumps but up to a minute on NIBE F, so only a gap well above the usual one is a break.
+  const dts=data.slice(1).map((p,i)=>p.t-data[i].t).sort((a,b)=>a-b),gap=Math.max(3e4,3*(dts[dts.length>>1]||0));
+  // The zero-length h0 makes a lone reading visible as a dot.
+  for(const s of ser){let d='',prev=null;for(const p of data){const v=p.v[s.k];if(v==null){prev=null;continue}const on=prev!=null&&p.t-prev<gap;d+=(on?'L':'M')+x(p.t).toFixed(1)+' '+y(v).toFixed(1)+(on?'':'h0');prev=p.t}
     out.push(svgEl('path',{d,fill:'none',stroke:`var(--s${s.i+1})`,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}))}
   const cross=svgEl('line',{y1:T,y2:H-B,stroke:'var(--ink2)',visibility:'hidden'});out.push(cross);svg.replaceChildren(...out);geo={x,data,ser,cross,W}}
 $('plot').onpointermove=e=>{if(!geo||!geo.data.length)return;const px=e.clientX-$('plot').getBoundingClientRect().left;
@@ -201,13 +203,16 @@ new ResizeObserver(draw).observe($('plot'));
 
 /* registers */
 const limits=r=>r.writable&&r.min!=null?(r.kind==='coil'?'':num(r.min,2)+' … '+num(r.max,2)+(r.unit?' '+r.unit:'')):'';
-function filtered(){const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),f=$('filter').value;
-  return regs.filter(r=>(f==='all'||(f==='read'?vals[r.id]:r.writable))&&w.every(x=>(r.id+' '+r.title).toLowerCase().includes(x)))}
+const matching=()=>{const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);return regs.filter(r=>w.every(x=>(r.id+' '+r.title).toLowerCase().includes(x)))};
+function filtered(){const f=$('filter').value;
+  return matching().filter(r=>f==='hidden'?r.hidden:!r.hidden&&(f==='base'||(f==='read'?vals[r.id]:r.writable)))}
 const pageRegs=()=>filtered().slice(page*PAGE,(page+1)*PAGE);
 let rowKey='',cells={};
 function renderRegs(){if(tab!=='regs')return;const all=filtered();page=Math.max(0,Math.min(page,Math.ceil(all.length/PAGE)-1));
   const rows=pageRegs(),key=st.unlocked+rows.map(r=>r.id).join();
-  $('count').textContent=all.length?`${page*PAGE+1}–${page*PAGE+rows.length} / ${all.length} rekisteriä`:'Ei osumia';$('prev').disabled=page===0;$('next').disabled=(page+1)*PAGE>=all.length;
+  $('count').textContent=all.length?`${page*PAGE+1}–${page*PAGE+rows.length} / ${all.length} rekisteriä`:'Ei osumia';
+  const hid=$('filter').value==='base'?matching().filter(r=>r.hidden).length:0;if(hid)$('count').textContent+=$('q').value.trim()?`. Piilotetuissa asetuksissa osumia: ${hid}`:`. Piilotettuja asetuksia: ${hid}`;
+  $('prev').disabled=page===0;$('next').disabled=(page+1)*PAGE>=all.length;
   if(key!==rowKey){rowKey=key;cells={};
     $('rows').replaceChildren(...rows.map(r=>{const v=cells[r.id]=el('td',{className:'num'}),act=el('td');
       if(r.writable&&st.unlocked)act.append(el('button',{textContent:'Muuta',onclick:()=>edit(r)}));
@@ -224,7 +229,7 @@ async function edit(r){
   else f=el('input',{type:'text',inputMode:'decimal',value:cur.value==null?'':String(cur.value).replace('.',',')});
   f.setAttribute('aria-label','Uusi arvo');
   ask({title:r.title+' ('+r.id+')',text:'Nykyinen arvo: '+cur.text,field:f,ok:'Kirjoita pumppuun',
-    hint:(limits(r)?'Sallittu: '+limits(r)+(r.ownLimit?' (työkalun oma varmuusraja). ':'. '):'')+'Muutos tulee heti voimaan.',
+    hint:(r.info?r.info+' ':'')+(limits(r)?'Sallittu: '+limits(r)+(r.ownLimit?' (työkalun oma varmuusraja). ':'. '):'')+'Muutos tulee heti voimaan.',
     run:async()=>{const s=f.value.trim().replace(',','.').replace('−','-');if(s===''||!isFinite(s))throw Error('Anna luku');await api('write',{id:r.id,value:+s})}})}
 
 /* log and report */
@@ -248,7 +253,7 @@ $('model').onchange=modelChanged;$('transport').onchange=formShow;$('go').onclic
 $('lic').onclick=e=>{e.preventDefault();open('/api/licenses?t='+encodeURIComponent(token))};
 $('disconnect').onclick=guard(()=>api('disconnect',null));
 $('lock').onclick=()=>{if(st.unlocked)return guard(()=>api('unlock',false))();
-  ask({title:'Sallitaanko kirjoitus?',text:'Tämän jälkeen pumpun asetuksia voi muuttaa Rekisterit-välilehdellä. Väärä asetus voi pysäyttää lämmityksen.',hint:'Jokainen muutos vahvistetaan erikseen ja kirjataan lokiin.',ok:'Salli kirjoitus',run:async()=>{await api('unlock',true);showErr('')}})};
+  ask({title:'Sallitaanko kirjoitus?',text:'Tämän jälkeen pumpun perusasetuksia voi muuttaa Rekisterit-välilehdellä. Väärä asetus voi pysäyttää lämmityksen.',hint:'Jokainen muutos vahvistetaan erikseen ja kirjataan lokiin.',ok:'Salli kirjoitus',run:async()=>{await api('unlock',true);showErr('')}})};
 $('reset').onclick=()=>{if(!st.unlocked)return showErr('Kuittaus vaatii kirjoitusoikeuden. Valitse ensin yläreunasta Salli kirjoitus.');
   ask({title:'Kuitataanko hälytykset?',text:'Selvitä hälytyksen syy ennen kuittausta. Pumppu voi käynnistyä heti kuittauksen jälkeen.',ok:'Kuittaa',run:()=>api('write',{id:st.resetId,value:1})})};
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;showTab();if(tab==='regs')api('values').then(v=>{vals=v;renderRegs()}).catch(e=>showErr(e.message));if(tab==='view')draw()});

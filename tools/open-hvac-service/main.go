@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-const version = "0.1.0"
+const version = "0.2.0"
 
 // A fixed port lets the browser remember the connection settings.
 const defaultAddr = "127.0.0.1:48502"

@@ -482,6 +482,47 @@ func (s *Session) Unlock(on bool) {
 	}
 }
 
+// readNow reads one register and fails unless the pump gives its value.
+func (s *Session) readNow(id string) (Value, error) {
+	if err := s.Read([]string{id}); err != nil {
+		return Value{}, err
+	}
+	v := s.Values()[id]
+	if v.Error != "" {
+		return v, errors.New(v.Error)
+	}
+	if v.Value == nil {
+		return v, errors.New("pumppu ei anna sille arvoa")
+	}
+	return v, nil
+}
+
+// hotWaterGap is the smallest accepted difference in °C between the Thermia hot
+// water start and stop temperatures. It is our own limit: with a smaller one
+// the compressor would keep starting and stopping.
+const hotWaterGap = 3
+
+// checkHotWater keeps the Thermia start temperature (H22) below the stop
+// temperature (H23), which the separate limits of the two do not ensure.
+func (s *Session) checkHotWater(id string, v float64) error {
+	other := map[string]string{"H22": "H23", "H23": "H22"}[id]
+	if other == "" {
+		return nil
+	}
+	o, err := s.readNow(other)
+	if err != nil {
+		return fmt.Errorf("käyttöveden toista lämpötilarajaa ei saatu luettua, joten mitään ei kirjoitettu: %w", err)
+	}
+	const tolerance = 1e-9 // decimal fractions are not exact
+	if id == "H22" && *o.Value-v < hotWaterGap-tolerance {
+		return fmt.Errorf("käynnistyslämpötilan pitää olla vähintään %d °C pysäytyslämpötilaa (%s) alempi", hotWaterGap, o.Text)
+	}
+	if id == "H23" && v-*o.Value < hotWaterGap-tolerance {
+		return fmt.Errorf("pysäytyslämpötilan pitää olla vähintään %d °C käynnistyslämpötilaa (%s) korkeampi", hotWaterGap, o.Text)
+	}
+	return nil
+}
+
 // Write changes one register and reads it back.
 func (s *Session) Write(id string, v float64) (Value, error) {
 	s.mu.Lock()
@@ -501,10 +542,14 @@ func (s *Session) Write(id string, v float64) (Value, error) {
 	reset := id == alarmResetID(s.model)
 	before := "?"
 	if !reset {
-		if err := s.Read([]string{id}); err != nil {
+		cur, err := s.readNow(id)
+		if err != nil {
 			return Value{}, fmt.Errorf("nykyistä arvoa ei saatu luettua, joten mitään ei kirjoitettu: %w", err)
 		}
-		before = s.Values()[id].Text
+		before = cur.Text
+		if err := s.checkHotWater(id, v); err != nil {
+			return Value{}, err
+		}
 	}
 	fc := s.prof.writeFC
 	if r.Kind == "coil" {

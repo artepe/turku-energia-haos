@@ -28,11 +28,15 @@ type Register struct {
 	Max      *float64          `json:"max,omitempty"`
 	Default  *float64          `json:"default,omitempty"`
 	// OwnLimit marks limits chosen by this tool rather than published ones.
-	OwnLimit bool    `json:"ownLimit,omitempty"`
-	Scale    float64 `json:"scale"`
+	OwnLimit bool `json:"ownLimit,omitempty"`
+	// Hidden marks settings that the tool does not change. The register list
+	// leaves them out unless they are asked for.
+	Hidden bool    `json:"hidden,omitempty"`
+	Scale  float64 `json:"scale"`
 
-	addr uint16
-	size string // u8 s8 u16 s16 u32 s32 bit; "le" suffix = low word first
+	addr    uint16
+	size    string // u8 s8 u16 s16 u32 s32 bit; "le" suffix = low word first
+	setting bool   // the pump accepts writes, whether or not this tool does
 }
 
 func (r *Register) words() uint16 {
@@ -203,10 +207,52 @@ func findModel(id string) (Model, bool) {
 func ptr(v float64) *float64 { return &v }
 
 func loadRegisters(m Model) ([]*Register, error) {
+	var regs []*Register
+	var err error
 	if m.Brand == "Thermia" {
-		return loadThermia(m.file)
+		regs, err = loadThermia(m.file)
+	} else {
+		regs, err = loadNibe(m)
 	}
-	return loadNibe(m)
+	// The main view shows one setting as a measurement: degree minutes.
+	shown := map[string]bool{}
+	for _, role := range roles {
+		for _, id := range role.candidates(m) {
+			shown[id] = true
+		}
+	}
+	for _, r := range regs {
+		r.Hidden = r.setting && !r.Writable && !shown[r.ID]
+	}
+	return regs, err
+}
+
+const (
+	infoReset  = "Kuittaa aktiiviset hälytykset."
+	infoCurve  = "Lämpökäyrän jyrkkyys. Suurempi numero nostaa menovettä pakkasella. 0 ottaa käyttöön pumppuun tallennetun oman käyrän."
+	infoOffset = "Lämpökäyrän siirto askelina, ei asteina. Muuttaa menovettä yhtä paljon kaikilla ulkolämpötiloilla."
+	infoRoom   = "Huonelämpötilan asetusarvo. Vaikuttaa vain, jos huoneanturi ohjaa lämmitystä."
+	infoWater  = "Käyttöveden lämpötilataso."
+)
+
+// nibeWritable is the complete list of NIBE settings this tool changes, by
+// series. They are everyday settings from the pump's own menus, and each number
+// means the same in every supported model. All others are installer settings.
+var nibeWritable = map[string]map[string]string{
+	"S": {
+		"40023": infoReset,
+		"40027": infoCurve, "40026": infoCurve, // climate systems 1 and 2
+		"40031": infoOffset, "40030": infoOffset,
+		"40207": infoRoom, "40206": infoRoom,
+		"40057": infoWater,
+	},
+	"F": {
+		"45171": infoReset,
+		"47007": infoCurve, "47006": infoCurve,
+		"47011": infoOffset, "47010": infoOffset,
+		"47398": infoRoom, "47397": infoRoom,
+		"47041": infoWater,
+	},
 }
 
 func loadNibe(m Model) ([]*Register, error) {
@@ -215,11 +261,11 @@ func loadNibe(m Model) ([]*Register, error) {
 		return nil, err
 	}
 	var raw map[string]struct {
-		Title, Info, Unit, Size, Name, Type string
-		Factor                              float64
-		Min, Max, Default                   *float64
-		Mappings                            map[string]string
-		Write                               bool
+		Title, Info, Unit, Size string
+		Factor                  float64
+		Min, Max, Default       *float64
+		Mappings                map[string]string
+		Write                   bool
 	}
 	if err := json.Unmarshal(b, &raw); err != nil {
 		return nil, err
@@ -231,7 +277,7 @@ func loadNibe(m Model) ([]*Register, error) {
 			return nil, fmt.Errorf("virheellinen rekisteri %s", id)
 		}
 		r := &Register{ID: id, Title: strings.ReplaceAll(v.Title, "\u00ad", ""), Info: v.Info, Unit: v.Unit, Kind: "holding", Scale: v.Factor,
-			Mappings: v.Mappings, addr: uint16(n), size: v.Size}
+			Mappings: v.Mappings, addr: uint16(n), size: v.Size, setting: v.Write}
 		if m.Series == "S" {
 			// NIBE M12676EN: 30002 is input register 1, 40012 holding register 11.
 			r.addr = uint16(n%10000 - 1)
@@ -249,9 +295,15 @@ func loadNibe(m Model) ([]*Register, error) {
 		if id == "45171" || id == "40023" { // alarm reset: write 1
 			r.Min, r.Max = ptr(1), ptr(1)
 		}
-		// Without limits there is nothing to check a value against, and the word
-		// order of 32-bit writes differs between units, so both stay read-only.
-		r.Writable = v.Write && r.Min != nil && r.words() == 1 && v.Type == "" && r.Kind == "holding"
+		if info, ok := nibeWritable[m.Series][id]; ok {
+			r.Info = info
+			if info == infoOffset {
+				r.Unit = "" // the source says °C, but the value is in steps
+			}
+			// A value needs limits to be checked against, and the word order of
+			// 32-bit writes differs between units.
+			r.Writable = v.Write && r.Min != nil && r.words() == 1 && r.Kind == "holding"
+		}
 		out = append(out, r)
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })
@@ -263,14 +315,17 @@ var thermiaDemand = map[string]string{"0": "Pois", "1": "Käsikäyttö", "2": "S
 
 // Thermia publishes no limits in the source data, so only these are writable,
 // within deliberately narrow limits of our own.
-var thermiaWritable = map[string][2]float64{
-	"coil_reset_all_alarms":                   {1, 1},
-	"coil_enable_tap_water":                   {0, 1},
-	"coil_enable_heat":                        {0, 1},
-	"holding_comfort_wheel_setting":           {10, 30},
-	"holding_heating_season_stop_temperature": {5, 25},
-	"holding_start_temperature_tap_water":     {30, 55},
-	"holding_stop_temperature_tap_water":      {35, 60},
+var thermiaWritable = map[string]struct {
+	min, max float64
+	info     string
+}{
+	"coil_reset_all_alarms":                   {1, 1, infoReset},
+	"coil_enable_tap_water":                   {0, 1, "Sallii käyttöveden lämmityksen."},
+	"coil_enable_heat":                        {0, 1, "Sallii lämmityksen. Talo voi jäätyä pakkasella, jos lämmitys on pois päältä."},
+	"holding_comfort_wheel_setting":           {10, 30, "Haluttu sisälämpötila."},
+	"holding_heating_season_stop_temperature": {5, 25, "Ulkolämpötila, jonka yläpuolella lämmitys pysähtyy."},
+	"holding_start_temperature_tap_water":     {30, 55, "Käyttöveden lämmitys käynnistyy tässä lämpötilassa. Pitää olla selvästi pysäytyslämpötilaa alempi."},
+	"holding_stop_temperature_tap_water":      {35, 60, "Käyttöveden lämmitys pysähtyy tässä lämpötilassa. Pitää olla selvästi käynnistyslämpötilaa korkeampi."},
 }
 
 func loadThermia(kind string) ([]*Register, error) {
@@ -299,7 +354,8 @@ func loadThermia(kind string) ([]*Register, error) {
 		title = strings.ReplaceAll(title, "_", " ")
 		title = strings.ToUpper(title[:1]) + title[1:]
 		r := &Register{ID: map[string]string{"coil": "C", "dinput": "D", "input": "I", "holding": "H"}[v.Kind] + strconv.Itoa(int(v.Addr)),
-			Title: title, Kind: v.Kind, Scale: v.Scale, addr: v.Addr, Unit: thermiaUnit(v.Name)}
+			Title: title, Kind: v.Kind, Scale: v.Scale, addr: v.Addr, Unit: thermiaUnit(v.Name),
+			setting: v.Kind == "coil" || v.Kind == "holding"}
 		switch v.Type {
 		case "bit":
 			r.size = "bit"
@@ -314,7 +370,7 @@ func loadThermia(kind string) ([]*Register, error) {
 			r.size = "t16"
 		}
 		if l, ok := thermiaWritable[v.Name]; ok {
-			r.Writable, r.Min, r.Max, r.OwnLimit = true, ptr(l[0]), ptr(l[1]), v.Kind == "holding"
+			r.Writable, r.Min, r.Max, r.Info, r.OwnLimit = true, ptr(l.min), ptr(l.max), l.info, v.Kind == "holding"
 		}
 		out = append(out, r)
 	}
