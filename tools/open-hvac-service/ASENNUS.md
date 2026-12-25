@@ -1,5 +1,9 @@
 # Open HVAC Service – asennusohje (Windows 11)
 
+> **Huomio: ohjelmaa ei ole testattu oikealla Windows-tietokoneella eikä oikealla lämpöpumpulla.**
+> Testit on tehty vain simulaattorilla ja automaattisesti. Käytä omalla vastuulla, aloita pelkästä
+> lukemisesta ja vertaa arvoja pumpun omaan näyttöön ennen kuin muutat asetuksia.
+
 ## 1. Lataa ohjelma
 
 1. Kirjaudu GitHubiin ja avaa repositorion [Actions-sivulta Open HVAC Service](https://github.com/artepe/turku-energia-haos/actions/workflows/open-hvac-service.yml).

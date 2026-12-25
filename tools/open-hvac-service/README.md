@@ -4,7 +4,8 @@ Paikallinen huoltotyökalu NIBE- ja Thermia-lämpöpumpuille Windows 11:een. Ohj
 `OpenHVACService.exe`, joka ei vaadi asennusta. Se keskustelee pumpun kanssa suoraan Modbusilla
 eikä käytä pilvipalveluja.
 
-**Tila:** testattu vain mukana olevalla simulaattorilla, ei vielä oikealla pumpulla. Vertaa ensin
+**Tila: ei testattu oikealla Windows-tietokoneella eikä oikealla lämpöpumpulla.** Testit on tehty vain
+simulaattorilla ja automaattisesti. Vertaa ensin
 muutamaa lukemaa pumpun omaan näyttöön ja pidä kirjoitus lukittuna, kunnes ne täsmäävät.
 
 ## Tuetut pumput
