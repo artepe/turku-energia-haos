@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open HVAC Service</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23257de0'/><path d='M4 17h6l3-8 5 14 3-6h7' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+<style>
+:root{color-scheme:light;--bg:#f3f4f6;--surface:#fff;--ink:#191919;--ink2:#5c6066;--line:#dfe2e6;--accent:#2370cd;--accent-ink:#fff;
+--bad:#b3261e;--bad-bg:#fdecea;--warn:#7a4b00;--warn-bg:#fff3d9;--good:#1b7a2c;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101113;--surface:#191919;--ink:#efefef;--ink2:#a5a8ad;--line:#33363b;--accent:#6aabf1;--accent-ink:#0b1a2b;
+--bad:#ff9d94;--bad-bg:#3b1a17;--warn:#ffd07a;--warn-bg:#36290d;--good:#6fd383;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}
+h1{font-size:17px;margin:0}h2{font-size:15px;margin:0 0 10px}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 11px}
+button{cursor:pointer}button:hover{border-color:var(--ink2)}button:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+button.danger{border-color:var(--bad);color:var(--bad)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 20px}
+header .grow{flex:1}
+.state{color:var(--ink2);font-size:14px}.state b{color:var(--ink)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ink2);margin-right:6px}.dot.on{background:var(--good)}.dot.off{background:var(--bad)}
+nav{display:flex;gap:4px;padding:0 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 12px;background:none;color:var(--ink2)}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--accent);font-weight:600}
+main{max-width:1280px;margin:0 auto;padding:18px 20px 40px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.banner{border-radius:8px;padding:10px 14px;margin-bottom:14px}
+.banner.bad{background:var(--bad-bg);color:var(--bad)}.banner.warn{background:var(--warn-bg);color:var(--warn)}
+.banner.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.banner.row>span{flex:1}
+#connect{max-width:640px;margin:24px auto}
+.form{display:grid;grid-template-columns:170px 1fr;gap:11px 14px;align-items:center}
+.hint{color:var(--ink2);font-size:14px}.form .hint{grid-column:2}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+#overview .panel{margin:0}
+.m{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.m:first-of-type{border-top:0}.m small{display:block;color:var(--ink2);font-size:12px}
+.m .v{font-size:18px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.m .v.none{font-size:14px;font-weight:400;color:var(--ink2)}
+.chartbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}.chartbar h2{margin:0;flex:1}
+.chartbar label{display:flex;gap:6px;align-items:center;font-size:14px}.key{width:14px;height:3px;border-radius:2px}
+#plot{position:relative}#plot svg{display:block;width:100%;height:280px}
+#plot text{fill:var(--ink2);font-size:12px}
+#tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px;box-shadow:0 3px 12px #0003;white-space:nowrap}
+#tip div{display:flex;gap:8px;align-items:center}#tip b{margin-left:auto;padding-left:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.tools input[type=search]{flex:1;min-width:200px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}td small{color:var(--ink2);display:block;max-width:60ch}td button{padding:3px 9px;font-size:13px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:20px;width:min(480px,92vw)}
+dialog::backdrop{background:#0008}dialog input,dialog select{width:100%;margin:6px 0}
+.log td:first-child{white-space:nowrap}
+#report .form{align-items:start}#report input,#report textarea{width:100%}#report textarea{min-height:90px}
+#print{display:none}
+@media(max-width:560px){.form{grid-template-columns:1fr}.form .hint{grid-column:1}}
+@media print{body{background:#fff;color:#000;font-size:11pt}header,nav,main,dialog{display:none!important}#print{display:block}
+#print h1{font-size:18pt}#print h2{font-size:13pt;margin:16pt 0 4pt}#print td,#print th{padding:3pt 6pt;border-color:#bbb;color:#000}#print p{white-space:pre-wrap}#print tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>Open HVAC Service</h1><span class="state" id="state"></span><span class="grow"></span>
+<button id="lock" hidden></button><button id="disconnect" hidden>Katkaise yhteys</button></header>
+<nav id="tabs" role="tablist" hidden>
+<button role="tab" data-tab="view">Yleiskuva</button><button role="tab" data-tab="regs">Rekisterit</button><button role="tab" data-tab="report">Loki ja raportti</button></nav>
+<main>
+<div class="banner bad" id="error" role="alert" hidden></div>
+<section id="connect" hidden>
+ <div class="panel"><h2>Yhdistä lämpöpumppuun</h2>
+ <div class="form">
+  <label for="model">Malli</label><select id="model"></select>
+  <div class="hint" id="hint"></div>
+  <label for="transport">Yhteys</label><select id="transport"><option value="tcp">Modbus TCP (verkko)</option><option value="rtu">Modbus RTU (USB–RS485)</option></select>
+  <label for="host" class="tcp">IP-osoite</label><input id="host" class="tcp" placeholder="esim. 192.168.1.50" autocomplete="off">
+  <label for="port" class="tcp">Portti</label><input id="port" class="tcp" type="number" value="502" min="1" max="65535">
+  <label for="serial" class="rtu">Sarjaportti</label><select id="serial" class="rtu"></select>
+  <label for="baud" class="rtu">Nopeus</label><select id="baud" class="rtu"><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select>
+  <label for="parity" class="rtu">Pariteetti</label><select id="parity" class="rtu"><option value="N">Ei (8N1)</option><option value="E">Parillinen (8E1)</option><option value="O">Pariton (8O1)</option></select>
+  <label for="unit">Modbus-osoite</label><input id="unit" type="number" value="1" min="1" max="247">
+  <label for="swap" class="fser">Word swap</label><label class="fser"><input id="swap" type="checkbox"> Päällä pumpun MODBUS 40 -asetuksissa</label>
+ </div>
+ <div class="actions"><button class="primary" id="go">Yhdistä</button><button id="demo">Kokeile simulaattorilla</button></div></div>
+ <p class="hint">Yhteys kulkee suoraan tältä koneelta pumppuun. Mitään ei lähetetä pilveen. <a href="#" id="lic">Lisenssit</a></p>
+</section>
+<div class="banner warn" id="demobar" hidden>Simulaattori: arvot ovat keksittyjä eivätkä tule oikeasta pumpusta.</div>
+<div class="banner bad row" id="alarms" hidden><span></span><button class="danger" id="reset">Kuittaa hälytykset</button></div>
+<section data-page="view" hidden>
+ <div class="panel"><div class="chartbar"><h2>Lämpötilat, °C</h2><select id="range" aria-label="Aikaväli"><option value="10">10 min</option><option value="60">1 h</option><option value="360">6 h</option><option value="1440">24 h</option></select></div>
+ <div class="chartbar" id="legend"></div><div id="plot"><svg role="img" aria-label="Lämpötilojen kehitys. Samat arvot saa CSV-tiedostona."></svg><div id="tip" hidden></div></div></div>
+ <div id="overview"></div>
+</section>
+<section data-page="regs" hidden><div class="panel">
+ <div class="tools"><input type="search" id="q" placeholder="Hae nimellä tai rekisterinumerolla" aria-label="Hae rekisteriä">
+ <select id="filter" aria-label="Rajaus"><option value="all">Kaikki</option><option value="read">Luetut</option><option value="write">Muutettavat</option></select>
+ <button id="readpage">Lue näkyvät</button><button id="readall">Lue kaikki</button><button id="csvr">Vie CSV</button></div>
+ <div class="hint" id="count"></div>
+ <div class="scroll"><table><thead><tr><th>Rekisteri</th><th>Nimi</th><th>Arvo</th><th>Sallittu</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+ <div class="actions"><button id="prev">Edelliset</button><button id="next">Seuraavat</button></div></div></section>
+<section data-page="report" hidden>
+ <div class="panel" id="report"><h2>Huoltoraportti</h2><div class="form">
+ <label for="r1">Kohde</label><input id="r1"><label for="r2">Laitteen sarjanumero</label><input id="r2"><label for="r3">Asentaja</label><input id="r3"><label for="r4">Havainnot ja toimenpiteet</label><textarea id="r4"></textarea></div>
+ <div class="actions"><button class="primary" id="printb">Tulosta tai tallenna PDF</button><button id="csvh">Vie mittaushistoria (CSV)</button></div></div>
+ <div class="panel"><h2>Tapahtumat</h2><table class="log"><tbody id="log"></tbody></table></div></section>
+</main>
+<div id="print"></div>
+<dialog id="dlg"><form method="dialog"><h2 id="dt"></h2><p id="dm"></p><div id="df"></div><p class="hint" id="dh"></p><div class="banner bad" id="de" role="alert" hidden></div>
+<div class="actions"><button type="button" class="primary" id="dok"></button><button value="no">Peruuta</button></div></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), token=new URLSearchParams(location.search).get('t')||'';
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('ohs')||'{}')[k];const o=JSON.parse(localStorage.getItem('ohs')||'{}');o[k]=v;localStorage.setItem('ohs',JSON.stringify(o))}catch{}};
+async function api(path,body){
+  const r=await fetch('/api/'+path,{method:body===undefined?'GET':'POST',headers:{'X-Token':token},body:body===undefined?undefined:JSON.stringify(body)});
+  const t=await r.text();let j;try{j=JSON.parse(t)}catch{throw Error(t)}
+  if(!r.ok)throw Error(j.error||t);return j}
+let info,st={},tab='view',regs=[],vals={},page=0,hist=[],sessionKey='';
+const PAGE=50;
+let actionErr='';
+const cap=m=>m.charAt(0).toUpperCase()+m.slice(1);
+const showErr=m=>{actionErr=cap(m||'');renderErr()};
+function renderErr(){const m=lost?'Yhteys ohjelmaan katkesi. Käynnistä Open HVAC Service uudelleen.':actionErr||(st.connected&&!st.online&&st.error?'Ei yhteyttä pumppuun: '+st.error+'. Yritetään uudelleen, näkyvät arvot ovat vanhoja.':'');
+  if($('error').textContent!==m)$('error').textContent=m;$('error').hidden=!m}
+let lost=false;
+
+/* connection form */
+const model=()=>info.models.find(m=>m.id===$('model').value);
+function formShow(){const t=$('transport').value;
+  document.querySelectorAll('.tcp').forEach(e=>e.hidden=t!=='tcp');document.querySelectorAll('.rtu').forEach(e=>e.hidden=t!=='rtu');
+  document.querySelectorAll('.fser').forEach(e=>e.hidden=model().series!=='F')}
+function modelChanged(){const m=model();$('hint').textContent=m.hint;$('transport').value=m.transport;$('baud').value=m.baud;$('parity').value=m.parity;formShow()}
+async function connect(demo){
+  showErr('');const b=$('go'),d=$('demo');b.disabled=d.disabled=true;b.textContent='Yhdistetään…';
+  try{const q={model:$('model').value,transport:demo?'demo':$('transport').value,host:$('host').value.trim(),port:+$('port').value,serial:$('serial').value,baud:+$('baud').value,parity:$('parity').value,unit:demo?1:+$('unit').value,wordSwap:$('swap').checked};
+    if(!demo)store('conn',q);await api('connect',q);tab='view'}
+  catch(e){showErr(e.message)}
+  b.disabled=d.disabled=false;b.textContent='Yhdistä'}
+
+/* live status */
+function onStatus(s){
+  const key=s.connected?s.model.id+s.target:'';const fresh=key!==sessionKey;sessionKey=key;st=s;
+  if(fresh){regs=[];vals={};hist=[];page=0;if(s.connected){actionErr='';api('registers').then(r=>{regs=r;renderRegs()}).catch(e=>showErr(e.message))}}
+  $('connect').hidden=s.connected;$('tabs').hidden=$('disconnect').hidden=$('lock').hidden=!s.connected;
+  $('demobar').hidden=!s.demo;
+  $('state').replaceChildren(...(s.connected?[el('span',{className:'dot '+(s.online?'on':'off')}),el('b',{textContent:s.model.brand+' '+s.model.name}),' '+s.target+(s.online?', päivitetty '+time(s.updated):', ei yhteyttä')]:[]));
+  $('lock').textContent=s.unlocked?'Lukitse kirjoitus':'Salli kirjoitus';$('lock').className=s.unlocked?'danger':'';
+  const a=s.alarms||[];$('alarms').hidden=!s.connected||!a.length;$('alarms').firstElementChild.textContent='Aktiivinen hälytys: '+a.join(', ');$('reset').hidden=!s.resetId;
+  renderErr();showTab();
+  if(s.connected){renderCards();renderLog();
+    $('readall').disabled=s.readTotal>0;$('readall').textContent=s.readTotal>0?`Luetaan ${s.readDone}/${s.readTotal}`:'Lue kaikki';
+    if(tab==='regs'){api('values').then(v=>{vals=v;renderRegs()}).catch(()=>{})}
+    const k=sessionKey;api('history?since='+(hist.length?hist[hist.length-1].t:0)).then(h=>{if(k!==sessionKey)return;const last=hist.length?hist[hist.length-1].t:0;h=h.filter(x=>x.t>last);if(h.length){hist.push(...h);if(hist.length>17280)hist.splice(0,hist.length-17280);draw()}}).catch(()=>{})}
+}
+const time=t=>new Date(t).toLocaleTimeString('fi-FI');
+function showTab(){document.querySelectorAll('[data-page]').forEach(e=>e.hidden=!st.connected||e.dataset.page!==tab);
+  document.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-selected',e.dataset.tab===tab))}
+
+const num=(v,d=1)=>v.toLocaleString('fi-FI',{maximumFractionDigits:d});
+function renderCards(){
+  const by={},get=k=>{const c=st.cards.find(c=>c.key===k);return c&&c.value};
+  for(const c of st.cards)(by[c.group]??=[]).push([c.label,c.id+' '+c.title,c.text||'–',c.value==null]);
+  const diff=(g,l,a,b)=>{const x=get(a),y=get(b);if(x!=null&&y!=null)(by[g]??=[]).push([l,'laskettu',num(x-y)+' K',false])};
+  diff('Lämmitys','Meno − paluu','supply','return');diff('Lämmönkeruu','Liuos sisään − ulos','brinein','brineout');
+  delete by['Hälytykset'];
+  $('overview').replaceChildren(...Object.entries(by).map(([g,rows])=>el('div',{className:'panel'},el('h2',{textContent:g}),...rows.map(([l,s,v,none])=>el('div',{className:'m'},el('div',{},l,el('small',{textContent:s})),el('div',{className:'v'+(none?' none':''),textContent:v}))))))}
+
+/* chart */
+const SERIES=[['supply','Menovesi'],['return','Paluuvesi'],['hwtop','Käyttövesi ylä'],['outdoor','Ulkolämpötila'],['brinein','Liuos sisään'],['brineout','Liuos ulos'],['room','Huone'],['discharge','Kuumakaasu']];
+let shown=new Set(store('shown')||['supply','return','hwtop','outdoor']),geo=null;
+function legend(){$('legend').replaceChildren(...SERIES.map(([k,l],i)=>{const c=el('input',{type:'checkbox',checked:shown.has(k)});c.onchange=()=>{c.checked?shown.add(k):shown.delete(k);store('shown',[...shown]);draw()};
+  const s=el('span',{className:'key'});s.style.background=`var(--s${i+1})`;return el('label',{},c,s,l)}))}
+const svgEl=(n,a,t)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
+function draw(){
+  const svg=$('plot').querySelector('svg'),W=svg.clientWidth,H=280;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const end=hist.length?hist[hist.length-1].t:Date.now(),span=Math.min($('range').value*6e4,Math.max(6e4,hist.length?end-hist[0].t:0)),t0=end-span,pts=hist.filter(p=>p.t>=t0),L=40,R=12,T=10,B=26;
+  const step=Math.max(1,Math.ceil(pts.length/900)),data=pts.filter((_,i)=>i%step===0||i===pts.length-1);
+  const ser=SERIES.map(([k,l],i)=>({k,l,i})).filter(s=>shown.has(s.k)&&data.some(p=>p.v[s.k]!=null));
+  let lo=1/0,hi=-1/0;for(const s of ser)for(const p of data){const v=p.v[s.k];if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}}
+  const out=[];
+  if(!ser.length){geo=null;svg.replaceChildren(svgEl('text',{x:W/2,y:H/2,'text-anchor':'middle'},hist.length?'Valitse vähintään yksi lämpötila':'Odotetaan mittauksia…'));$('tip').hidden=true;return}
+  const st_=[1,2,5,10,20,50].find(s=>(hi-lo)/s<=5)||100;lo=Math.floor(lo/st_)*st_;hi=Math.ceil(hi/st_)*st_;if(lo===hi)hi+=st_;
+  const x=t=>L+(t-t0)/span*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  for(let v=lo;v<=hi+1e-9;v+=st_){out.push(svgEl('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--line)'}),svgEl('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},num(v)))}
+  for(let i=0;i<=4;i++){const t=t0+span*i/4;out.push(svgEl('text',{x:x(t),y:H-6,'text-anchor':i===0?'start':i===4?'end':'middle'},new Date(t).toLocaleTimeString('fi-FI',{hour:'2-digit',minute:'2-digit'})))}
+  const gap=Math.max(3e4,step*15e3);
+  for(const s of ser){let d='',prev=null;for(const p of data){const v=p.v[s.k];if(v==null){prev=null;continue}d+=(prev!=null&&p.t-prev<gap?'L':'M')+x(p.t).toFixed(1)+' '+y(v).toFixed(1);prev=p.t}
+    out.push(svgEl('path',{d,fill:'none',stroke:`var(--s${s.i+1})`,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}))}
+  const cross=svgEl('line',{y1:T,y2:H-B,stroke:'var(--ink2)',visibility:'hidden'});out.push(cross);svg.replaceChildren(...out);geo={x,data,ser,cross,W}}
+$('plot').onpointermove=e=>{if(!geo||!geo.data.length)return;const px=e.clientX-$('plot').getBoundingClientRect().left;
+  let b=geo.data[0];for(const p of geo.data)if(Math.abs(geo.x(p.t)-px)<Math.abs(geo.x(b.t)-px))b=p;
+  const X=geo.x(b.t);geo.cross.setAttribute('x1',X);geo.cross.setAttribute('x2',X);geo.cross.setAttribute('visibility','visible');
+  const tip=$('tip');tip.replaceChildren(el('div',{textContent:time(b.t)}),...geo.ser.map(s=>{const k=el('span',{className:'key'});k.style.background=`var(--s${s.i+1})`;return el('div',{},k,s.l,el('b',{textContent:b.v[s.k]==null?'–':num(b.v[s.k])+' °C'}))}));
+  tip.hidden=false;tip.style.top='12px';const w=tip.offsetWidth;tip.style.left=(X+14+w>geo.W?X-14-w:X+14)+'px'};
+$('plot').onpointerleave=()=>{$('tip').hidden=true;geo&&geo.cross.setAttribute('visibility','hidden')};
+new ResizeObserver(draw).observe($('plot'));
+
+/* registers */
+const limits=r=>r.writable&&r.min!=null?(r.kind==='coil'?'':num(r.min,2)+' … '+num(r.max,2)+(r.unit?' '+r.unit:'')):'';
+function filtered(){const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),f=$('filter').value;
+  return regs.filter(r=>(f==='all'||(f==='read'?vals[r.id]:r.writable))&&w.every(x=>(r.id+' '+r.title).toLowerCase().includes(x)))}
+const pageRegs=()=>filtered().slice(page*PAGE,(page+1)*PAGE);
+let rowKey='',cells={};
+function renderRegs(){if(tab!=='regs')return;const all=filtered();page=Math.max(0,Math.min(page,Math.ceil(all.length/PAGE)-1));
+  const rows=pageRegs(),key=st.unlocked+rows.map(r=>r.id).join();
+  $('count').textContent=all.length?`${page*PAGE+1}–${page*PAGE+rows.length} / ${all.length} rekisteriä`:'Ei osumia';$('prev').disabled=page===0;$('next').disabled=(page+1)*PAGE>=all.length;
+  if(key!==rowKey){rowKey=key;cells={};
+    $('rows').replaceChildren(...rows.map(r=>{const v=cells[r.id]=el('td',{className:'num'}),act=el('td');
+      if(r.writable&&st.unlocked)act.append(el('button',{textContent:'Muuta',onclick:()=>edit(r)}));
+      return el('tr',{},el('td',{textContent:r.id}),el('td',{},r.title,r.info&&r.info!==r.title?el('small',{textContent:r.info}):''),v,el('td',{className:'num',textContent:limits(r)}),act)}))}
+  for(const r of rows){const v=vals[r.id];const t=v?v.text:'–';if(cells[r.id].textContent!==t){cells[r.id].textContent=t;cells[r.id].title=v&&v.error||''}}}
+
+function ask({title,text,field,hint,ok,run}){$('dt').textContent=title;$('dm').textContent=text;$('df').replaceChildren(...(field?[field]:[]));$('dh').textContent=hint||'';$('de').hidden=true;
+  const b=$('dok');b.textContent=ok;b.disabled=false;b.onclick=async()=>{b.disabled=true;$('de').hidden=true;try{await run();$('dlg').close()}catch(e){$('de').textContent=cap(e.message);$('de').hidden=false}b.disabled=false};
+  $('df').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();b.click()}};$('dlg').showModal()}
+async function edit(r){
+  let cur;try{cur=(await api('read',[r.id]))[r.id]}catch(e){return showErr(e.message)}
+  let f;const opts=Object.entries(r.mappings||{}).filter(([k])=>+k/r.scale>=r.min&&+k/r.scale<=r.max);
+  if(opts.length){f=el('select',{},...opts.map(([k,t])=>el('option',{value:+k/r.scale,textContent:t})));if(cur.value!=null)f.value=cur.value}
+  else f=el('input',{type:'text',inputMode:'decimal',value:cur.value==null?'':String(cur.value).replace('.',',')});
+  f.setAttribute('aria-label','Uusi arvo');
+  ask({title:r.title+' ('+r.id+')',text:'Nykyinen arvo: '+cur.text,field:f,ok:'Kirjoita pumppuun',
+    hint:(limits(r)?'Sallittu: '+limits(r)+(r.ownLimit?' (työkalun oma varmuusraja). ':'. '):'')+'Muutos tulee heti voimaan.',
+    run:async()=>{const s=f.value.trim().replace(',','.').replace('−','-');if(s===''||!isFinite(s))throw Error('Anna luku');await api('write',{id:r.id,value:+s})}})}
+
+/* log and report */
+let logKey='';
+function renderLog(){const l=st.log||[],k=l.length+(l.length?l[l.length-1].time:'');if(k===logKey)return;logKey=k;
+  const kinds={info:'Tieto',write:'Muutos',alarm:'Hälytys',error:'Virhe'};
+  $('log').replaceChildren(...l.slice().reverse().map(e=>el('tr',{},el('td',{textContent:new Date(e.time).toLocaleString('fi-FI')}),el('td',{textContent:kinds[e.kind]}),el('td',{textContent:e.text}))))}
+function printReport(){
+  const tr=(...c)=>el('tr',{},...c.map(t=>el('td',{textContent:t}))),f=[['Kohde','r1'],['Sarjanumero','r2'],['Asentaja','r3']];
+  $('print').replaceChildren(el('h1',{textContent:(st.demo?'SIMULOITU – ':'')+'Huoltoraportti'}),
+    el('table',{},el('tbody',{},...f.map(([l,i])=>tr(l,$(i).value)),tr('Laite',st.model.brand+' '+st.model.name),tr('Tulostettu',new Date().toLocaleString('fi-FI')),tr('Arvot luettu',st.online?new Date(st.updated).toLocaleString('fi-FI'):'Ei yhteyttä – arvot vanhoja'),tr('Aktiiviset hälytykset',st.alarms.join(', ')||'Ei hälytyksiä'))),
+    el('h2',{textContent:'Havainnot ja toimenpiteet'}),el('p',{textContent:$('r4').value||'–'}),
+    el('h2',{textContent:'Mittaukset'}),el('table',{},el('tbody',{},...st.cards.map(c=>tr(c.label,c.text||'–',c.id+' '+c.title)))),
+    el('h2',{textContent:'Tapahtumat'}),el('table',{},el('tbody',{},...st.log.map(e=>tr(new Date(e.time).toLocaleString('fi-FI'),e.text)))));
+  print()}
+const download=w=>{el('a',{href:`/api/export/${w}?t=${encodeURIComponent(token)}`,download:''}).click()};
+
+/* wiring */
+const guard=f=>async()=>{showErr('');try{await f()}catch(e){showErr(e.message)}};
+$('model').onchange=modelChanged;$('transport').onchange=formShow;$('go').onclick=()=>connect(false);$('demo').onclick=()=>connect(true);
+$('lic').onclick=e=>{e.preventDefault();open('/api/licenses?t='+encodeURIComponent(token))};
+$('disconnect').onclick=guard(()=>api('disconnect',null));
+$('lock').onclick=()=>{if(st.unlocked)return guard(()=>api('unlock',false))();
+  ask({title:'Sallitaanko kirjoitus?',text:'Tämän jälkeen pumpun asetuksia voi muuttaa Rekisterit-välilehdellä. Väärä asetus voi pysäyttää lämmityksen.',hint:'Jokainen muutos vahvistetaan erikseen ja kirjataan lokiin.',ok:'Salli kirjoitus',run:async()=>{await api('unlock',true);showErr('')}})};
+$('reset').onclick=()=>{if(!st.unlocked)return showErr('Kuittaus vaatii kirjoitusoikeuden. Valitse ensin yläreunasta Salli kirjoitus.');
+  ask({title:'Kuitataanko hälytykset?',text:'Selvitä hälytyksen syy ennen kuittausta. Pumppu voi käynnistyä heti kuittauksen jälkeen.',ok:'Kuittaa',run:()=>api('write',{id:st.resetId,value:1})})};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;showTab();if(tab==='regs')api('values').then(v=>{vals=v;renderRegs()}).catch(e=>showErr(e.message));if(tab==='view')draw()});
+$('q').oninput=$('filter').onchange=()=>{page=0;renderRegs()};$('prev').onclick=()=>{page--;renderRegs()};$('next').onclick=()=>{page++;renderRegs()};
+$('readpage').onclick=async()=>{const b=$('readpage');b.disabled=true;b.textContent='Luetaan…';await guard(async()=>{vals=await api('read',pageRegs().map(r=>r.id));renderRegs()})();b.disabled=false;b.textContent='Lue näkyvät'};
+$('readall').onclick=guard(()=>api('readall',null));$('csvr').onclick=()=>download('registers');$('csvh').onclick=()=>download('history');$('printb').onclick=printReport;
+$('range').onchange=draw;
+(async()=>{legend();
+  try{info=await api('info')}catch(e){return showErr(e.message)}
+  for(const b of ['NIBE','Thermia'])$('model').append(Object.assign(el('optgroup',{},...info.models.filter(m=>m.brand===b).map(m=>el('option',{value:m.id,textContent:m.name}))),{label:b}));
+  $('serial').append(...(info.ports.length?info.ports.map(p=>el('option',{textContent:p})):[el('option',{value:'',textContent:'Ei sarjaportteja'})]));
+  const c=store('conn');if(c&&info.models.some(m=>m.id===c.model))$('model').value=c.model;modelChanged();
+  if(c){for(const k of ['transport','host','port','baud','parity','unit'])if(c[k])$(k).value=c[k];$('swap').checked=!!c.wordSwap;if(info.ports.includes(c.serial))$('serial').value=c.serial;formShow()}
+  const es=new EventSource('/api/events?t='+encodeURIComponent(token));es.onmessage=e=>{lost=false;onStatus(JSON.parse(e.data))};es.onerror=()=>{lost=true;renderErr()}})();
+</script>
+</body>
+</html>

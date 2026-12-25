@@ -22,3 +22,5 @@ Do not add this grid-import statistic to Energy Dashboard if another meter alrea
 This is a proof-of-concept beta intended for testing only. See source files and tests for implementation details.
 
 MIT License.
+
+The repository also contains [Open HVAC Service](tools/open-hvac-service/README.md), a separate Windows service tool for NIBE and Thermia heat pumps.

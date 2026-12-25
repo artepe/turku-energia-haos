@@ -1,0 +1,3926 @@
+[
+{
+"name": "coil_reset_all_alarms",
+"kind": "coil",
+"addr": 3,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_internal_additional_heater",
+"kind": "coil",
+"addr": 4,
+"scale": 1,
+"type": "bit",
+"mega": false,
+"inverter": true
+},
+{
+"name": "coil_enable_external_additional_heater",
+"kind": "coil",
+"addr": 5,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_hgw",
+"kind": "coil",
+"addr": 6,
+"scale": 1,
+"type": "bit",
+"mega": false,
+"inverter": true
+},
+{
+"name": "coil_enable_flow_switch_pressure_switch",
+"kind": "coil",
+"addr": 7,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_tap_water",
+"kind": "coil",
+"addr": 8,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_heat",
+"kind": "coil",
+"addr": 9,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_active_cooling",
+"kind": "coil",
+"addr": 10,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_mix_valve_1",
+"kind": "coil",
+"addr": 11,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_twc",
+"kind": "coil",
+"addr": 12,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_wcs",
+"kind": "coil",
+"addr": 13,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_hot_gas_pump",
+"kind": "coil",
+"addr": 14,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_mix_valve_2",
+"kind": "coil",
+"addr": 16,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_mix_valve_3",
+"kind": "coil",
+"addr": 17,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_mix_valve_4",
+"kind": "coil",
+"addr": 18,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_mix_valve_5",
+"kind": "coil",
+"addr": 19,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_brine_out_monitoring",
+"kind": "coil",
+"addr": 20,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_brine_pump_continuous_operation",
+"kind": "coil",
+"addr": 21,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_system_circulation_pump",
+"kind": "coil",
+"addr": 22,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_dew_point_calculation",
+"kind": "coil",
+"addr": 23,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_anti_legionella",
+"kind": "coil",
+"addr": 24,
+"scale": 1,
+"type": "bit",
+"mega": false,
+"inverter": true
+},
+{
+"name": "coil_enable_additional_heater_only",
+"kind": "coil",
+"addr": 25,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_current_limitation",
+"kind": "coil",
+"addr": 26,
+"scale": 1,
+"type": "bit",
+"mega": false,
+"inverter": true
+},
+{
+"name": "coil_enable_pool",
+"kind": "coil",
+"addr": 28,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_surplus_heat_chiller",
+"kind": "coil",
+"addr": 29,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_surplus_heat_borehole",
+"kind": "coil",
+"addr": 30,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_external_additional_heater_for_pool",
+"kind": "coil",
+"addr": 31,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_internal_additional_heater_for_pool",
+"kind": "coil",
+"addr": 32,
+"scale": 1,
+"type": "bit",
+"mega": false,
+"inverter": true
+},
+{
+"name": "coil_enable_passive_cooling",
+"kind": "coil",
+"addr": 33,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_variable_speed_mode_for_condenser_pump",
+"kind": "coil",
+"addr": 34,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_variable_speed_mode_for_brine_pump",
+"kind": "coil",
+"addr": 35,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_cooling_mode_for_mixing_valve_1",
+"kind": "coil",
+"addr": 36,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_outdoor_temp_dependent_for_cooling_with_mixing_valve_1",
+"kind": "coil",
+"addr": 37,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_internal_brine_pump_to_start_when_cooling_is_active_for_mixing_valve_1",
+"kind": "coil",
+"addr": 38,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_outdoor_temp_dependent_for_external_heater",
+"kind": "coil",
+"addr": 39,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_brine_in_monitoring",
+"kind": "coil",
+"addr": 40,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "coil_enable_fixed_system_supply_set_point",
+"kind": "coil",
+"addr": 41,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_evaporator_freeze_protection",
+"kind": "coil",
+"addr": 42,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_outdoor_temp_dependent_for_cooling_with_mixing_valve_2",
+"kind": "coil",
+"addr": 43,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_dew_point_calculation_on_mixing_valve_2",
+"kind": "coil",
+"addr": 44,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_outdoor_temp_dependent_for_heating_with_mixing_valve_2",
+"kind": "coil",
+"addr": 45,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_outdoor_temp_dependent_for_cooling_with_mixing_valve_3",
+"kind": "coil",
+"addr": 46,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_dew_point_calculation_on_mixing_valve_3",
+"kind": "coil",
+"addr": 47,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_outdoor_temp_dependent_for_heating_with_mixing_valve_3",
+"kind": "coil",
+"addr": 48,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_outdoor_temp_dependent_for_cooling_with_mixing_valve_4",
+"kind": "coil",
+"addr": 49,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_dew_point_calculation_on_mixing_valve_4",
+"kind": "coil",
+"addr": 50,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_outdoor_temp_dependent_for_heating_with_mixing_valve_4",
+"kind": "coil",
+"addr": 51,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_outdoor_temp_dependent_for_cooling_with_mixing_valve_5",
+"kind": "coil",
+"addr": 52,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_dew_point_calculation_on_mixing_valve_5",
+"kind": "coil",
+"addr": 53,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_outdoor_temp_dependent_for_heating_with_mixing_valve_5",
+"kind": "coil",
+"addr": 54,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_internal_brine_pump_to_start_when_cooling_is_active_for_mixing_valve_2",
+"kind": "coil",
+"addr": 55,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_internal_brine_pump_to_start_when_cooling_is_active_for_mixing_valve_3",
+"kind": "coil",
+"addr": 56,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_internal_brine_pump_to_start_when_cooling_is_active_for_mixing_valve_4",
+"kind": "coil",
+"addr": 57,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "coil_enable_internal_brine_pump_to_start_when_cooling_is_active_for_mixing_valve_5",
+"kind": "coil",
+"addr": 58,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_alarm_active_class_a",
+"kind": "dinput",
+"addr": 0,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_alarm_active_class_b",
+"kind": "dinput",
+"addr": 1,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_alarm_active_class_c",
+"kind": "dinput",
+"addr": 2,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_alarm_active_class_d",
+"kind": "dinput",
+"addr": 3,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_alarm_active_class_e",
+"kind": "dinput",
+"addr": 4,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_high_pressure_switch_alarm",
+"kind": "dinput",
+"addr": 9,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_low_pressure_level_alarm",
+"kind": "dinput",
+"addr": 10,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_high_discharge_pipe_temperature_alarm",
+"kind": "dinput",
+"addr": 11,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_operating_pressure_limit_indication",
+"kind": "dinput",
+"addr": 12,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_discharge_pipe_sensor_alarm",
+"kind": "dinput",
+"addr": 13,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_liquid_line_sensor_alarm",
+"kind": "dinput",
+"addr": 14,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_suction_gas_sensor_alarm",
+"kind": "dinput",
+"addr": 15,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_flow_pressure_switch_alarm",
+"kind": "dinput",
+"addr": 16,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_power_input_phase_detection_alarm",
+"kind": "dinput",
+"addr": 22,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_inverter_unit_alarm",
+"kind": "dinput",
+"addr": 23,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_system_supply_low_temperature_alarm",
+"kind": "dinput",
+"addr": 24,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_compressor_low_speed_alarm",
+"kind": "dinput",
+"addr": 25,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_low_super_heat_alarm",
+"kind": "dinput",
+"addr": 26,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_pressure_ratio_out_of_range_alarm",
+"kind": "dinput",
+"addr": 27,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_compressor_pressure_outside_envelope_alarm",
+"kind": "dinput",
+"addr": 28,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_brine_temperature_out_of_range_alarm",
+"kind": "dinput",
+"addr": 29,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_brine_in_sensor_alarm",
+"kind": "dinput",
+"addr": 30,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_brine_out_sensor_alarm",
+"kind": "dinput",
+"addr": 31,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_condenser_in_sensor_alarm",
+"kind": "dinput",
+"addr": 32,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_condenser_out_sensor_alarm",
+"kind": "dinput",
+"addr": 33,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_outdoor_sensor_alarm",
+"kind": "dinput",
+"addr": 34,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_system_supply_line_sensor_alarm",
+"kind": "dinput",
+"addr": 35,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_mix_valve_1_supply_line_sensor_alarm",
+"kind": "dinput",
+"addr": 36,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_mix_valve_2_supply_line_sensor_alarm",
+"kind": "dinput",
+"addr": 37,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_mix_valve_3_supply_line_sensor_alarm",
+"kind": "dinput",
+"addr": 38,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_mix_valve_4_supply_line_sensor_alarm",
+"kind": "dinput",
+"addr": 39,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_mix_valve_5_supply_line_sensor_alarm",
+"kind": "dinput",
+"addr": 40,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_wcs_return_line_sensor_alarm",
+"kind": "dinput",
+"addr": 44,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_twc_supply_line_sensor_alarm",
+"kind": "dinput",
+"addr": 45,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_cooling_tank_sensor_alarm",
+"kind": "dinput",
+"addr": 46,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_cooling_supply_line_sensor_alarm",
+"kind": "dinput",
+"addr": 47,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_cooling_circuit_return_line_sensor_alarm",
+"kind": "dinput",
+"addr": 48,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_brine_delta_out_of_range_alarm",
+"kind": "dinput",
+"addr": 49,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_tap_water_mid_sensor_alarm",
+"kind": "dinput",
+"addr": 50,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_twc_circulation_return_sensor_alarm",
+"kind": "dinput",
+"addr": 51,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_hgw_sensor_alarm",
+"kind": "dinput",
+"addr": 52,
+"scale": 1,
+"type": "bit",
+"mega": false,
+"inverter": true
+},
+{
+"name": "dinput_internal_additional_heater_alarm",
+"kind": "dinput",
+"addr": 53,
+"scale": 1,
+"type": "bit",
+"mega": false,
+"inverter": true
+},
+{
+"name": "dinput_brine_in_high_temperature_alarm",
+"kind": "dinput",
+"addr": 55,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_brine_in_low_temperature_alarm",
+"kind": "dinput",
+"addr": 56,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_brine_out_low_temperature_alarm",
+"kind": "dinput",
+"addr": 57,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_twc_circulation_return_low_temperature_alarm",
+"kind": "dinput",
+"addr": 58,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_twc_supply_low_temperature_alarm",
+"kind": "dinput",
+"addr": 59,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_mix_valve_1_supply_temperature_deviation_alarm",
+"kind": "dinput",
+"addr": 60,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_mix_valve_2_supply_temperature_deviation_alarm",
+"kind": "dinput",
+"addr": 61,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_mix_valve_3_supply_temperature_deviation_alarm",
+"kind": "dinput",
+"addr": 62,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_mix_valve_4_supply_temperature_deviation_alarm",
+"kind": "dinput",
+"addr": 63,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_mix_valve_5_supply_temperature_deviation_alarm",
+"kind": "dinput",
+"addr": 64,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_wcs_return_line_temperature_deviation_alarm",
+"kind": "dinput",
+"addr": 65,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_sum_alarm",
+"kind": "dinput",
+"addr": 66,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_cooling_circuit_supply_line_temperature_deviation_alarm",
+"kind": "dinput",
+"addr": 67,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_cooling_tank_temperature_deviation_alarm",
+"kind": "dinput",
+"addr": 68,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_surplus_heat_temperature_deviation_alarm",
+"kind": "dinput",
+"addr": 69,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_humidity_room_sensor_alarm",
+"kind": "dinput",
+"addr": 70,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_surplus_heat_supply_line_sensor_alarm",
+"kind": "dinput",
+"addr": 71,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_surplus_heat_return_line_sensor_alarm",
+"kind": "dinput",
+"addr": 72,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_cooling_tank_return_line_sensor_alarm",
+"kind": "dinput",
+"addr": 73,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_temperature_room_sensor_alarm",
+"kind": "dinput",
+"addr": 74,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_inverter_unit_communication_alarm",
+"kind": "dinput",
+"addr": 75,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_pool_return_line_sensor_alarm",
+"kind": "dinput",
+"addr": 76,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_external_stop_for_pool",
+"kind": "dinput",
+"addr": 77,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_external_start_brine_pump",
+"kind": "dinput",
+"addr": 78,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_external_relay_for_brine_ground_water_pump",
+"kind": "dinput",
+"addr": 79,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_tap_water_end_tank_sensor_alarm",
+"kind": "dinput",
+"addr": 81,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_maximum_time_for_anti_legionella_exceeded_alarm",
+"kind": "dinput",
+"addr": 82,
+"scale": 1,
+"type": "bit",
+"mega": false,
+"inverter": true
+},
+{
+"name": "dinput_genesis_secondary_unit_alarm",
+"kind": "dinput",
+"addr": 83,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_primary_unit_conflict_alarm",
+"kind": "dinput",
+"addr": 84,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_primary_unit_no_secondary_alarm",
+"kind": "dinput",
+"addr": 85,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_oil_boost_in_progress",
+"kind": "dinput",
+"addr": 86,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_compressor_control_signal",
+"kind": "dinput",
+"addr": 199,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_smart_grid_1",
+"kind": "dinput",
+"addr": 201,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_external_alarm_input",
+"kind": "dinput",
+"addr": 202,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_smart_grid_2",
+"kind": "dinput",
+"addr": 204,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_external_additional_heater_control_signal",
+"kind": "dinput",
+"addr": 206,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_mix_valve_1_circulation_pump_control_signal",
+"kind": "dinput",
+"addr": 209,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_condenser_pump_on_off_control",
+"kind": "dinput",
+"addr": 210,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_system_circulation_pump_control_signal",
+"kind": "dinput",
+"addr": 211,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_hot_gas_circulation_pump_control_signal",
+"kind": "dinput",
+"addr": 213,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_brine_pump_on_off_control",
+"kind": "dinput",
+"addr": 218,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_external_heater_circulation_pump_control_signal",
+"kind": "dinput",
+"addr": 219,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_heating_season_active",
+"kind": "dinput",
+"addr": 220,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_external_additional_heater_active",
+"kind": "dinput",
+"addr": 221,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_internal_additional_heater_active",
+"kind": "dinput",
+"addr": 222,
+"scale": 1,
+"type": "bit",
+"mega": false,
+"inverter": true
+},
+{
+"name": "dinput_hgw_regulation_control_signal",
+"kind": "dinput",
+"addr": 223,
+"scale": 1,
+"type": "bit",
+"mega": false,
+"inverter": true
+},
+{
+"name": "dinput_heat_pump_stopping",
+"kind": "dinput",
+"addr": 224,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_heat_pump_ok_to_start",
+"kind": "dinput",
+"addr": 225,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_twc_supply_line_circulation_pump_control_signal",
+"kind": "dinput",
+"addr": 230,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_wcs_regulation_control_signal",
+"kind": "dinput",
+"addr": 232,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_wcs_circulation_pump_control_signal",
+"kind": "dinput",
+"addr": 233,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_twc_end_tank_heater_control_signal",
+"kind": "dinput",
+"addr": 234,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_pool_directional_valve_position",
+"kind": "dinput",
+"addr": 235,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_cooling_circuit_circulation_pump_control_signal",
+"kind": "dinput",
+"addr": 236,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_pool_circulation_pump_control_signal",
+"kind": "dinput",
+"addr": 237,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_surplus_heat_directional_valve_position",
+"kind": "dinput",
+"addr": 238,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_surplus_heat_circulation_pump_control_signal",
+"kind": "dinput",
+"addr": 239,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_cooling_circuit_regulation_control_signal",
+"kind": "dinput",
+"addr": 240,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_surplus_heat_regulation_control_signal",
+"kind": "dinput",
+"addr": 241,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_active_cooling_directional_valve_position",
+"kind": "dinput",
+"addr": 242,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_passive_active_cooling_directional_valve_position",
+"kind": "dinput",
+"addr": 243,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": false
+},
+{
+"name": "dinput_pool_regulation_control_signal",
+"kind": "dinput",
+"addr": 244,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_indication_when_mixing_valve_1_is_producing_passive_cooling",
+"kind": "dinput",
+"addr": 245,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "dinput_compressor_is_unable_to_speed_up",
+"kind": "dinput",
+"addr": 246,
+"scale": 1,
+"type": "bit",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_first_prioritised_demand",
+"kind": "input",
+"addr": 1,
+"scale": 1,
+"type": "status",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_compressor_available_gears",
+"kind": "input",
+"addr": 4,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_compressor_speed_rpm",
+"kind": "input",
+"addr": 5,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_external_additional_heater_current_demand",
+"kind": "input",
+"addr": 6,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_discharge_pipe_temperature",
+"kind": "input",
+"addr": 7,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_condenser_in_temperature",
+"kind": "input",
+"addr": 8,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_condenser_out_temperature",
+"kind": "input",
+"addr": 9,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_brine_in_temperature",
+"kind": "input",
+"addr": 10,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_brine_out_temperature",
+"kind": "input",
+"addr": 11,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_system_supply_line_temperature",
+"kind": "input",
+"addr": 12,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_outdoor_temperature",
+"kind": "input",
+"addr": 13,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_tap_water_top_temperature",
+"kind": "input",
+"addr": 15,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_tap_water_lower_temperature",
+"kind": "input",
+"addr": 16,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_tap_water_weighted_temperature",
+"kind": "input",
+"addr": 17,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_system_supply_line_calculated_set_point",
+"kind": "input",
+"addr": 18,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_selected_heat_curve",
+"kind": "input",
+"addr": 19,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_heat_curve_x_coordinate_1",
+"kind": "input",
+"addr": 20,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_heat_curve_x_coordinate_2",
+"kind": "input",
+"addr": 21,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_heat_curve_x_coordinate_3",
+"kind": "input",
+"addr": 22,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_heat_curve_x_coordinate_4",
+"kind": "input",
+"addr": 23,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_heat_curve_x_coordinate_5",
+"kind": "input",
+"addr": 24,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_heat_curve_x_coordinate_6",
+"kind": "input",
+"addr": 25,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_heat_curve_x_coordinate_7",
+"kind": "input",
+"addr": 26,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_cooling_season_integral_value",
+"kind": "input",
+"addr": 36,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_condenser_circulation_pump_speed",
+"kind": "input",
+"addr": 39,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_mix_valve_1_supply_line_temperature",
+"kind": "input",
+"addr": 40,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_buffer_tank_temperature",
+"kind": "input",
+"addr": 41,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_mix_valve_1_position",
+"kind": "input",
+"addr": 43,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_brine_circulation_pump_speed",
+"kind": "input",
+"addr": 44,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_hgw_supply_line_temperature",
+"kind": "input",
+"addr": 45,
+"scale": 100,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_hot_water_directional_valve_position",
+"kind": "input",
+"addr": 47,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_compressor_operating_hours",
+"kind": "input",
+"addr": 48,
+"scale": 1,
+"type": "long",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_tap_water_operating_hours",
+"kind": "input",
+"addr": 50,
+"scale": 1,
+"type": "long",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_external_additional_heater_operating_hours",
+"kind": "input",
+"addr": 52,
+"scale": 1,
+"type": "long",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_compressor_speed_percent",
+"kind": "input",
+"addr": 54,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_second_prioritised_demand",
+"kind": "input",
+"addr": 55,
+"scale": 1,
+"type": "status",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_third_prioritised_demand",
+"kind": "input",
+"addr": 56,
+"scale": 1,
+"type": "status",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_software_version_major",
+"kind": "input",
+"addr": 57,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_software_version_minor",
+"kind": "input",
+"addr": 58,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_software_version_micro",
+"kind": "input",
+"addr": 59,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_compressor_temporarily_blocked",
+"kind": "input",
+"addr": 60,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_compressor_current_gear",
+"kind": "input",
+"addr": 61,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_queued_demand_first_priority",
+"kind": "input",
+"addr": 62,
+"scale": 1,
+"type": "status",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_queued_demand_second_priority",
+"kind": "input",
+"addr": 63,
+"scale": 1,
+"type": "status",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_queued_demand_third_priority",
+"kind": "input",
+"addr": 64,
+"scale": 1,
+"type": "status",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_queued_demand_fourth_priority",
+"kind": "input",
+"addr": 65,
+"scale": 1,
+"type": "status",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_queued_demand_fifth_priority",
+"kind": "input",
+"addr": 66,
+"scale": 1,
+"type": "status",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_internal_additional_heater_current_step",
+"kind": "input",
+"addr": 67,
+"scale": 1,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_buffer_tank_charge_set_point",
+"kind": "input",
+"addr": 68,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_electric_meter_l1_current",
+"kind": "input",
+"addr": 69,
+"scale": 100,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_electric_meter_l2_current",
+"kind": "input",
+"addr": 70,
+"scale": 100,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_electric_meter_l3_current",
+"kind": "input",
+"addr": 71,
+"scale": 100,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_electric_meter_l1_0_voltage",
+"kind": "input",
+"addr": 72,
+"scale": 100,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_electric_meter_l2_0_voltage",
+"kind": "input",
+"addr": 73,
+"scale": 100,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_electric_meter_l3_0_voltage",
+"kind": "input",
+"addr": 74,
+"scale": 100,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_electric_meter_l1_l2_voltage",
+"kind": "input",
+"addr": 75,
+"scale": 10,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_electric_meter_l2_l3_voltage",
+"kind": "input",
+"addr": 76,
+"scale": 10,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_electric_meter_l3_l1_voltage",
+"kind": "input",
+"addr": 77,
+"scale": 10,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_electric_meter_l1_power",
+"kind": "input",
+"addr": 78,
+"scale": 1,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_electric_meter_l2_power",
+"kind": "input",
+"addr": 79,
+"scale": 1,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_electric_meter_l3_power",
+"kind": "input",
+"addr": 80,
+"scale": 1,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_electric_meter_meter_value",
+"kind": "input",
+"addr": 81,
+"scale": 1,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_comfort_mode",
+"kind": "input",
+"addr": 82,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_electric_meter_kwh_total",
+"kind": "input",
+"addr": 83,
+"scale": 10,
+"type": "long_le",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_wcs_valve_position",
+"kind": "input",
+"addr": 85,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_twc_valve_position",
+"kind": "input",
+"addr": 86,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_mix_valve_2_position",
+"kind": "input",
+"addr": 87,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_mix_valve_3_position",
+"kind": "input",
+"addr": 88,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_mix_valve_4_position",
+"kind": "input",
+"addr": 89,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_mix_valve_5_position",
+"kind": "input",
+"addr": 90,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_dew_point_room",
+"kind": "input",
+"addr": 91,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_cooling_supply_line_mix_valve_position",
+"kind": "input",
+"addr": 92,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_surplus_heat_fan_speed",
+"kind": "input",
+"addr": 93,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_pool_supply_line_mix_valve_position",
+"kind": "input",
+"addr": 94,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_twc_supply_line_temperature",
+"kind": "input",
+"addr": 95,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_twc_return_temperature",
+"kind": "input",
+"addr": 96,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_wcs_return_line_temperature",
+"kind": "input",
+"addr": 97,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_twc_end_tank_temperature",
+"kind": "input",
+"addr": 98,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_mix_valve_2_supply_line_temperature",
+"kind": "input",
+"addr": 99,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_mix_valve_3_supply_line_temperature",
+"kind": "input",
+"addr": 100,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_mix_valve_4_supply_line_temperature",
+"kind": "input",
+"addr": 101,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_cooling_circuit_return_line_temperature",
+"kind": "input",
+"addr": 103,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_cooling_tank_temperature",
+"kind": "input",
+"addr": 104,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_cooling_tank_return_line_temperature",
+"kind": "input",
+"addr": 105,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_cooling_circuit_supply_line_temperature",
+"kind": "input",
+"addr": 106,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_mix_valve_5_supply_line_temperature",
+"kind": "input",
+"addr": 107,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_mix_valve_2_return_line_temperature",
+"kind": "input",
+"addr": 109,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_mix_valve_3_return_line_temperature",
+"kind": "input",
+"addr": 111,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_mix_valve_4_return_line_temperature",
+"kind": "input",
+"addr": 113,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_mix_valve_5_return_line_temperature",
+"kind": "input",
+"addr": 115,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_surplus_heat_return_line_temperature",
+"kind": "input",
+"addr": 117,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_surplus_heat_supply_line_temperature",
+"kind": "input",
+"addr": 118,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_pool_supply_line_temperature",
+"kind": "input",
+"addr": 119,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_pool_return_line_temperature",
+"kind": "input",
+"addr": 120,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_room_temperature_sensor",
+"kind": "input",
+"addr": 121,
+"scale": 10,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_bubble_point",
+"kind": "input",
+"addr": 122,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_dew_point",
+"kind": "input",
+"addr": 124,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_superheat_temperature",
+"kind": "input",
+"addr": 125,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_sub_cooling_temperature",
+"kind": "input",
+"addr": 126,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_low_pressure_side",
+"kind": "input",
+"addr": 127,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_high_pressure_side",
+"kind": "input",
+"addr": 128,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_liquid_line_temperature",
+"kind": "input",
+"addr": 129,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_suction_gas_temperature",
+"kind": "input",
+"addr": 130,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_heating_season_integral_value",
+"kind": "input",
+"addr": 131,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_p_value_for_gear_shifting_and_demand_calculation",
+"kind": "input",
+"addr": 132,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_i_value_for_gear_shifting_and_demand_calculation",
+"kind": "input",
+"addr": 133,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_d_value_for_gear_shifting_and_demand_calculation",
+"kind": "input",
+"addr": 134,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_i_value_for_compressor_on_off_buffer_tank",
+"kind": "input",
+"addr": 135,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_p_value_for_compressor_on_off_buffer_tank",
+"kind": "input",
+"addr": 136,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_mix_valve_cooling_opening_degree",
+"kind": "input",
+"addr": 137,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_desired_gear_for_tap_water",
+"kind": "input",
+"addr": 139,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_desired_gear_for_heating",
+"kind": "input",
+"addr": 140,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_desired_gear_for_cooling",
+"kind": "input",
+"addr": 141,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_desired_gear_for_pool",
+"kind": "input",
+"addr": 142,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_number_of_available_secondaries_genesis",
+"kind": "input",
+"addr": 143,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_number_of_available_secondaries_legacy",
+"kind": "input",
+"addr": 144,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_total_distributed_gears_to_all_units",
+"kind": "input",
+"addr": 145,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_maximum_gear_out_of_all_the_currently_requested_gears",
+"kind": "input",
+"addr": 146,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_desired_temperature_distribution_circuit_mix_valve_1",
+"kind": "input",
+"addr": 147,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_desired_temperature_distribution_circuit_mix_valve_2",
+"kind": "input",
+"addr": 148,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_desired_temperature_distribution_circuit_mix_valve_3",
+"kind": "input",
+"addr": 149,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_desired_temperature_distribution_circuit_mix_valve_4",
+"kind": "input",
+"addr": 150,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_desired_temperature_distribution_circuit_mix_valve_5",
+"kind": "input",
+"addr": 151,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "input_disconnect_hot_gas_end_tank",
+"kind": "input",
+"addr": 152,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_legacy_heat_pump_compressor_running",
+"kind": "input",
+"addr": 153,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_legacy_heat_pump_reporting_alarm",
+"kind": "input",
+"addr": 154,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_legacy_heat_pump_start_signal",
+"kind": "input",
+"addr": 155,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_legacy_heat_pump_tap_water_signal",
+"kind": "input",
+"addr": 156,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "current_power_output_heat_pump",
+"kind": "input",
+"addr": 157,
+"scale": 100,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "current_consumed_power_heat_pump",
+"kind": "input",
+"addr": 158,
+"scale": 100,
+"type": "int",
+"mega": false,
+"inverter": true
+},
+{
+"name": "input_primary_unit_alarm_combined_output_of_all_class_d_alarms",
+"kind": "input",
+"addr": 160,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_primary_unit_alarm_primary_unit_has_lost_communication",
+"kind": "input",
+"addr": 161,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_primary_unit_alarm_class_a_alarm_detected_on_the_genesis_secondary",
+"kind": "input",
+"addr": 162,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_primary_unit_alarm_class_b_alarm_detected_on_the_genesis_secondary",
+"kind": "input",
+"addr": 163,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_primary_unit_alarm_combined_output_of_all_class_e_alarms",
+"kind": "input",
+"addr": 170,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_primary_unit_alarm_general_legacy_heat_pump_alarm",
+"kind": "input",
+"addr": 171,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "input_primary_unit_alarm_primary_unit_can_not_communicate_with_expansion",
+"kind": "input",
+"addr": 173,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_operational_mode",
+"kind": "holding",
+"addr": 0,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_max_limitation",
+"kind": "holding",
+"addr": 3,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_min_limitation",
+"kind": "holding",
+"addr": 4,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_comfort_wheel_setting",
+"kind": "holding",
+"addr": 5,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_heat_curve_y_1",
+"kind": "holding",
+"addr": 6,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_heat_curve_y_2",
+"kind": "holding",
+"addr": 7,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_heat_curve_y_3",
+"kind": "holding",
+"addr": 8,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_heat_curve_y_4",
+"kind": "holding",
+"addr": 9,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_heat_curve_y_5",
+"kind": "holding",
+"addr": 10,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_heat_curve_y_6",
+"kind": "holding",
+"addr": 11,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_heat_curve_y_7",
+"kind": "holding",
+"addr": 12,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_heating_season_stop_temperature",
+"kind": "holding",
+"addr": 16,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_start_temperature_tap_water",
+"kind": "holding",
+"addr": 22,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_stop_temperature_tap_water",
+"kind": "holding",
+"addr": 23,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_minimum_allowed_gear_in_heating",
+"kind": "holding",
+"addr": 26,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_maximum_allowed_gear_in_heating",
+"kind": "holding",
+"addr": 27,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_maximum_allowed_gear_in_tap_water",
+"kind": "holding",
+"addr": 28,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_minimum_allowed_gear_in_tap_water",
+"kind": "holding",
+"addr": 29,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_cooling_mix_valve_set_point",
+"kind": "holding",
+"addr": 30,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_twc_mix_valve_set_point",
+"kind": "holding",
+"addr": 31,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_wcs_return_line_set_point",
+"kind": "holding",
+"addr": 32,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_twc_mix_valve_lowest_allowed_opening_degree",
+"kind": "holding",
+"addr": 33,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_twc_mix_valve_highest_allowed_opening_degree",
+"kind": "holding",
+"addr": 34,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_twc_start_temperature_immersion_heater",
+"kind": "holding",
+"addr": 35,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_twc_start_delay_immersion_heater",
+"kind": "holding",
+"addr": 36,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_twc_stop_temperature_immersion_heater",
+"kind": "holding",
+"addr": 37,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_wcs_mix_valve_lowest_allowed_opening_degree",
+"kind": "holding",
+"addr": 38,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_wcs_mix_valve_highest_allowed_opening_degree",
+"kind": "holding",
+"addr": 39,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_mix_valve_2_lowest_allowed_opening_degree",
+"kind": "holding",
+"addr": 40,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_mix_valve_2_highest_allowed_opening_degree",
+"kind": "holding",
+"addr": 41,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_mix_valve_3_lowest_allowed_opening_degree",
+"kind": "holding",
+"addr": 42,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_mix_valve_3_highest_allowed_opening_degree",
+"kind": "holding",
+"addr": 43,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_mix_valve_4_lowest_allowed_opening_degree",
+"kind": "holding",
+"addr": 44,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_mix_valve_4_highest_allowed_opening_degree",
+"kind": "holding",
+"addr": 45,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_mix_valve_5_lowest_allowed_opening_degree",
+"kind": "holding",
+"addr": 46,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_mix_valve_5_highest_allowed_opening_degree",
+"kind": "holding",
+"addr": 47,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_surplus_heat_chiller_set_point",
+"kind": "holding",
+"addr": 48,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_cooling_supply_line_mix_valve_lowest_allowed_opening_degree",
+"kind": "holding",
+"addr": 49,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_cooling_supply_line_mix_valve_highest_allowed_opening_degree",
+"kind": "holding",
+"addr": 50,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_surplus_heat_opening_degree_for_starting_fan_1",
+"kind": "holding",
+"addr": 51,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_surplus_heat_opening_degree_for_starting_fan_2",
+"kind": "holding",
+"addr": 52,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_surplus_heat_opening_degree_for_stopping_fan_1",
+"kind": "holding",
+"addr": 53,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_surplus_heat_opening_degree_for_stopping_fan_2",
+"kind": "holding",
+"addr": 54,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_surplus_heat_lowest_allowed_opening_degree",
+"kind": "holding",
+"addr": 55,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_surplus_heat_highest_allowed_opening_degree",
+"kind": "holding",
+"addr": 56,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_pool_charge_set_point",
+"kind": "holding",
+"addr": 58,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_pool_mix_valve_lowest_allowed_opening_degree",
+"kind": "holding",
+"addr": 59,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_pool_mix_valve_highest_allowed_opening_degree",
+"kind": "holding",
+"addr": 60,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_gear_shift_delay_heating",
+"kind": "holding",
+"addr": 61,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_gear_shift_delay_pool",
+"kind": "holding",
+"addr": 62,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_gear_shift_delay_cooling",
+"kind": "holding",
+"addr": 63,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_brine_in_high_alarm_limit",
+"kind": "holding",
+"addr": 67,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_brine_in_low_alarm_limit",
+"kind": "holding",
+"addr": 68,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_brine_out_low_alarm_limit",
+"kind": "holding",
+"addr": 69,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_brine_max_delta_limit",
+"kind": "holding",
+"addr": 70,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_hot_gas_pump_start_temperature_discharge_pipe",
+"kind": "holding",
+"addr": 71,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_hot_gas_pump_lower_stop_limit_temperature_discharge_pipe",
+"kind": "holding",
+"addr": 72,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_hot_gas_pump_upper_stop_limit_temperature_discharge_pipe",
+"kind": "holding",
+"addr": 73,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_external_additional_heater_start",
+"kind": "holding",
+"addr": 75,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_condenser_pump_lowest_allowed_speed",
+"kind": "holding",
+"addr": 76,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_brine_pump_lowest_allowed_speed",
+"kind": "holding",
+"addr": 77,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_external_additional_heater_stop",
+"kind": "holding",
+"addr": 78,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_condenser_pump_highest_allowed_speed",
+"kind": "holding",
+"addr": 79,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_brine_pump_highest_allowed_speed",
+"kind": "holding",
+"addr": 80,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_condenser_pump_standby_speed",
+"kind": "holding",
+"addr": 81,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_brine_pump_standby_speed",
+"kind": "holding",
+"addr": 82,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_minimum_allowed_gear_in_pool",
+"kind": "holding",
+"addr": 85,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_maximum_allowed_gear_in_pool",
+"kind": "holding",
+"addr": 86,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_minimum_allowed_gear_in_cooling",
+"kind": "holding",
+"addr": 87,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_maximum_allowed_gear_in_cooling",
+"kind": "holding",
+"addr": 88,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_start_temp_for_cooling",
+"kind": "holding",
+"addr": 105,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_stop_temp_for_cooling",
+"kind": "holding",
+"addr": 106,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_min_limitation_set_point_curve_radiator_mix_valve_1",
+"kind": "holding",
+"addr": 107,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_max_limitation_set_point_curve_radiator_mix_valve_1",
+"kind": "holding",
+"addr": 108,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_1_mix_valve_1",
+"kind": "holding",
+"addr": 109,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_2_mix_valve_1",
+"kind": "holding",
+"addr": 110,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_3_mix_valve_1",
+"kind": "holding",
+"addr": 111,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_4_mix_valve_1",
+"kind": "holding",
+"addr": 112,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_5_mix_valve_1",
+"kind": "holding",
+"addr": 113,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_6_mix_valve_1",
+"kind": "holding",
+"addr": 114,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_7_mix_valve_1",
+"kind": "holding",
+"addr": 115,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_fixed_system_supply_set_point",
+"kind": "holding",
+"addr": 116,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_min_limitation_set_point_curve_radiator_mix_valve_2",
+"kind": "holding",
+"addr": 199,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_max_limitation_set_point_curve_radiator_mix_valve_2",
+"kind": "holding",
+"addr": 200,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_1_mix_valve_2",
+"kind": "holding",
+"addr": 201,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_2_mix_valve_2",
+"kind": "holding",
+"addr": 202,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_3_mix_valve_2",
+"kind": "holding",
+"addr": 203,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_4_mix_valve_2",
+"kind": "holding",
+"addr": 204,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_5_mix_valve_2",
+"kind": "holding",
+"addr": 205,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_6_mix_valve_2",
+"kind": "holding",
+"addr": 206,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_7_mix_valve_2",
+"kind": "holding",
+"addr": 207,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_min_limitation_set_point_curve_radiator_mix_valve_3",
+"kind": "holding",
+"addr": 208,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_max_limitation_set_point_curve_radiator_mix_valve_3",
+"kind": "holding",
+"addr": 209,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_1_mix_valve_3",
+"kind": "holding",
+"addr": 210,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_2_mix_valve_3",
+"kind": "holding",
+"addr": 211,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_3_mix_valve_3",
+"kind": "holding",
+"addr": 212,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_4_mix_valve_3",
+"kind": "holding",
+"addr": 213,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_5_mix_valve_3",
+"kind": "holding",
+"addr": 214,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_6_mix_valve_3",
+"kind": "holding",
+"addr": 215,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_7_mix_valve_3",
+"kind": "holding",
+"addr": 216,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_min_limitation_set_point_curve_radiator_mix_valve_4",
+"kind": "holding",
+"addr": 239,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_max_limitation_set_point_curve_radiator_mix_valve_4",
+"kind": "holding",
+"addr": 240,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_1_mix_valve_4",
+"kind": "holding",
+"addr": 241,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_2_mix_valve_4",
+"kind": "holding",
+"addr": 242,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_3_mix_valve_4",
+"kind": "holding",
+"addr": 243,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_4_mix_valve_4",
+"kind": "holding",
+"addr": 244,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_5_mix_valve_4",
+"kind": "holding",
+"addr": 245,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_6_mix_valve_4",
+"kind": "holding",
+"addr": 246,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_7_mix_valve_4",
+"kind": "holding",
+"addr": 247,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_min_limitation_set_point_curve_radiator_mix_valve_5",
+"kind": "holding",
+"addr": 248,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_max_limitation_set_point_curve_radiator_mix_valve_5",
+"kind": "holding",
+"addr": 249,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_1_mix_valve_5",
+"kind": "holding",
+"addr": 250,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_2_mix_valve_5",
+"kind": "holding",
+"addr": 251,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_3_mix_valve_5",
+"kind": "holding",
+"addr": 252,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_4_mix_valve_5",
+"kind": "holding",
+"addr": 253,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_5_mix_valve_5",
+"kind": "holding",
+"addr": 254,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_6_mix_valve_5",
+"kind": "holding",
+"addr": 255,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_curve_y_coordinate_7_mix_valve_5",
+"kind": "holding",
+"addr": 256,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_return_temp_from_pool_to_heat_exchanger",
+"kind": "holding",
+"addr": 299,
+"scale": 10,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_pool_hysteresis",
+"kind": "holding",
+"addr": 300,
+"scale": 10,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_for_supply_line_temp_passive_cooling_with_mixing_valve_1",
+"kind": "holding",
+"addr": 302,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_set_point_minimum_outdoor_temp_when_cooling_is_permitted",
+"kind": "holding",
+"addr": 303,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_external_heater_outdoor_temp_limit",
+"kind": "holding",
+"addr": 304,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": true
+},
+{
+"name": "holding_selected_mode_for_mixing_valve_2",
+"kind": "holding",
+"addr": 305,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_desired_cooling_temperature_setpoint_mixing_valve_2",
+"kind": "holding",
+"addr": 306,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_seasonal_cooling_temperature_outdoor_mixing_valve_2",
+"kind": "holding",
+"addr": 307,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_seasonal_heating_temperature_outdoor_mixing_valve_2",
+"kind": "holding",
+"addr": 308,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_selected_mode_for_mixing_valve_3",
+"kind": "holding",
+"addr": 309,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_desired_cooling_temperature_setpoint_mixing_valve_3",
+"kind": "holding",
+"addr": 310,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_seasonal_cooling_temperature_outdoor_mixing_valve_3",
+"kind": "holding",
+"addr": 311,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_seasonal_heating_temperature_outdoor_mixing_valve_3",
+"kind": "holding",
+"addr": 312,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_selected_mode_for_mixing_valve_4",
+"kind": "holding",
+"addr": 313,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_desired_cooling_temperature_setpoint_mixing_valve_4",
+"kind": "holding",
+"addr": 314,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_seasonal_cooling_temperature_outdoor_mixing_valve_4",
+"kind": "holding",
+"addr": 315,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_seasonal_heating_temperature_outdoor_temp_mixing_valve_4",
+"kind": "holding",
+"addr": 316,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_selected_mode_for_mixing_valve_5",
+"kind": "holding",
+"addr": 317,
+"scale": 1,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_desired_cooling_temperature_setpoint_mixing_valve_5",
+"kind": "holding",
+"addr": 318,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_seasonal_cooling_temperature_outdoor_mixing_valve_5",
+"kind": "holding",
+"addr": 319,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+},
+{
+"name": "holding_seasonal_heating_temperature_outdoor_mixing_valve_5",
+"kind": "holding",
+"addr": 320,
+"scale": 100,
+"type": "int",
+"mega": true,
+"inverter": false
+}
+]
